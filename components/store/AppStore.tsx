@@ -32,16 +32,18 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     async function init() {
-      if (!db) {
+      if (!db || profile.demo) {
         latest.current = seedAppState;
         setState(seedAppState);
+        setMode("demo");
+        setError(null);
         return;
       }
       try {
+        setError(null);
         let loaded = await loadAll(db);
         if (isEmpty(loaded)) {
-          if (profile.role !== "ministry") {
-            // Only ministry can fill an empty database, so other roles wait for that first sign-in.
+          if (profile.baseRole !== "ministry") {
             latest.current = emptyAppState;
             setState(emptyAppState);
             setMode("database");
@@ -60,13 +62,14 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         setError(`Could not load data, so this session is using demo data. ${messageOf(err)}`);
         latest.current = seedAppState;
         setState(seedAppState);
+        setMode("demo");
       }
     }
     init();
     return () => {
       active = false;
     };
-  }, [db, profile.role]);
+  }, [db, profile.demo, profile.baseRole]);
 
   const commit = useCallback(
     (patch: Partial<AppState>) => {
@@ -75,23 +78,26 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       const next: AppState = { ...prev, ...patch };
       latest.current = next;
       setState(next);
-      if (db) {
+      if (db && !profile.demo) {
         persistChanges(db, prev, next).catch((err) =>
           setError(`Change not saved: ${messageOf(err)}. Reload before continuing.`),
         );
       }
     },
-    [db],
+    [db, profile.demo],
   );
 
-  if (!state) return <p className="muted">Loading…</p>;
+  if (!state) {
+    return (
+      <div className="login">
+        <p className="muted">Loading platform records…</p>
+      </div>
+    );
+  }
 
   return (
     <StoreContext.Provider value={{ state, commit, mode }}>
-      {error && <div className="notice err">{error}</div>}
-      <p className="status-line">
-        {mode === "database" ? "Connected. Changes are saved." : "Demo mode. Changes last only for this session."}
-      </p>
+      {error && <div className="notice err" style={{ margin: "16px 36px 0" }}>{error}</div>}
       {children}
     </StoreContext.Provider>
   );

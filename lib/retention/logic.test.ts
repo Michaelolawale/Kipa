@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { assess, recordIntervention, setInterventionStatus, type RetentionState } from "./logic";
+import { assess, recordIntervention, setInterventionStatus, upsertStudentMetrics, type RetentionState } from "./logic";
 import { seedRetention } from "./seed";
 
 const base = { studentId: "X", attendancePct: 100, gradeChange: 0, absences: 0, schoolChanges: 0 };
@@ -70,4 +70,28 @@ test("interventions start open and their status can be changed", () => {
   assert.equal(added.status, "open");
   const closed = setInterventionStatus(s, { id: added.id, status: "closed" });
   assert.equal(closed.interventions.find((i) => i.id === added.id)?.status, "closed");
+});
+
+test("upsertStudentMetrics inserts new metrics, updates existing ones, and validates ranges", () => {
+  const inserted = upsertStudentMetrics(seedRetention, {
+    studentId: "T99",
+    attendancePct: 84,
+    gradeChange: -2,
+    absences: 5,
+    schoolChanges: 0,
+  });
+  assert.equal(inserted.metrics.length, seedRetention.metrics.length + 1);
+  const updated = upsertStudentMetrics(inserted, {
+    studentId: "T99",
+    attendancePct: 95,
+    gradeChange: 1,
+    absences: 1,
+    schoolChanges: 0,
+  });
+  assert.equal(updated.metrics.length, inserted.metrics.length);
+  assert.equal(updated.metrics.find((m) => m.studentId === "T99")?.attendancePct, 95);
+  assert.throws(
+    () => upsertStudentMetrics(seedRetention, { ...base, attendancePct: 120 }),
+    /between 0% and 100%/,
+  );
 });

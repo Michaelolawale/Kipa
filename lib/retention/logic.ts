@@ -90,3 +90,32 @@ export function setInterventionStatus(
     interventions: state.interventions.map((i) => (i.id === input.id ? { ...i, status: input.status } : i)),
   };
 }
+
+export function upsertStudentMetrics(state: RetentionState, input: StudentMetrics): RetentionState {
+  if (!Number.isFinite(input.attendancePct) || input.attendancePct < 0 || input.attendancePct > 100) {
+    throw new Error("Attendance must be between 0% and 100%");
+  }
+  if (!Number.isFinite(input.gradeChange)) {
+    throw new Error("Enter a valid grade change");
+  }
+  if (!Number.isFinite(input.absences) || input.absences < 0) {
+    throw new Error("Absences cannot be negative");
+  }
+  if (!Number.isFinite(input.schoolChanges) || input.schoolChanges < 0) {
+    throw new Error("School changes cannot be negative");
+  }
+  const normalized: StudentMetrics = {
+    studentId: input.studentId,
+    attendancePct: Math.round(input.attendancePct),
+    gradeChange: Math.round(input.gradeChange),
+    absences: Math.round(input.absences),
+    schoolChanges: Math.round(input.schoolChanges),
+  };
+  const exists = state.metrics.some((m) => m.studentId === normalized.studentId);
+  return {
+    ...state,
+    metrics: exists
+      ? state.metrics.map((m) => (m.studentId === normalized.studentId ? normalized : m))
+      : [...state.metrics, normalized],
+  };
+}

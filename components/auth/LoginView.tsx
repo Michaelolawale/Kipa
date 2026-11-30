@@ -1,9 +1,16 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Role } from "@/lib/auth/roles";
 
-export function LoginView({ db }: { db: SupabaseClient }) {
+interface LoginViewProps {
+  db: SupabaseClient;
+  onEnterDemo?: (role: Role) => void;
+}
+
+export function LoginView({ db, onEnterDemo }: LoginViewProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -21,30 +28,71 @@ export function LoginView({ db }: { db: SupabaseClient }) {
 
   return (
     <div className="login">
-      <div className="card login-card">
-        <div className="brand-mark">KIPA</div>
-        <h2>Sign in</h2>
-        <p className="muted">Accounts are created by your administrator.</p>
+      <div className="login-card">
+        <div className="kicker">KIPA Platform</div>
+        <h2>Sign in to your portal</h2>
+        <p className="muted" style={{ marginBottom: 20 }}>
+          Sign in with your Ministry, School Administrator, or Teacher account provisioned in Supabase.
+        </p>
         <form onSubmit={onSubmit} className="stack">
-          <input
-            type="email"
-            placeholder="Email"
-            autoComplete="username"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          {error && <div className="notice err">{error}</div>}
-          <button type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+          <div className="field">
+            <label htmlFor="login-email">Work email</label>
+            <input
+              id="login-email"
+              type="email"
+              placeholder="name@education.org"
+              autoComplete="username"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              placeholder="Enter password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+          {error && (
+            <div className="notice err" style={{ marginBottom: 0 }}>
+              {error}
+            </div>
+          )}
+          <button type="submit" disabled={busy} style={{ width: "100%", marginTop: 4 }}>
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
         </form>
+
+        {onEnterDemo && (
+          <>
+            <hr className="divider" />
+            <div className="small muted" style={{ marginBottom: 10 }}>
+              Or explore a portal directly with demonstration records:
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+              <button type="button" className="secondary sm" onClick={() => onEnterDemo("ministry")}>
+                Ministry
+              </button>
+              <button type="button" className="secondary sm" onClick={() => onEnterDemo("school_admin")}>
+                School
+              </button>
+              <button type="button" className="secondary sm" onClick={() => onEnterDemo("teacher")}>
+                Teacher
+              </button>
+            </div>
+          </>
+        )}
+
+        <hr className="divider" />
+        <Link href="/" className="small" style={{ textDecoration: "none" }}>
+          ← Return to KIPA overview
+        </Link>
       </div>
     </div>
   );

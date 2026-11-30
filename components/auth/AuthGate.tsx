@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { getClient } from "@/lib/db/client";
 import type { Role } from "@/lib/auth/roles";
@@ -9,14 +9,24 @@ import { LoginView } from "./LoginView";
 export interface Profile {
   name: string;
   role: Role;
+  baseRole: Role;
   schoolId: string | null;
   demo: boolean;
 }
 
 interface AuthValue {
   profile: Profile;
+  canSwitchPortal: boolean;
+  hasDatabase: boolean;
   signOut: () => void;
+  setDemoPortal: (role: Role, schoolId?: string | null) => void;
 }
+
+const DEMO_NAMES: Record<Role, string> = {
+  ministry: "Ministry Planner",
+  school_admin: "School Administrator",
+  teacher: "Classroom Teacher",
+};
 
 const AuthContext = createContext<AuthValue | null>(null);
 
@@ -26,9 +36,14 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<"loading" | "signed_out" | "no_profile" | "ready">("loading");
 
   useEffect(() => {
-    // Without a database there is nothing to protect, so the demo runs as ministry.
     if (!db) {
-      setProfile({ name: "Demo user", role: "ministry", schoolId: null, demo: true });
+      setProfile({
+        name: DEMO_NAMES.ministry,
+        role: "ministry",
+        baseRole: "ministry",
+        schoolId: null,
+        demo: true,
+      });
       setStatus("ready");
       return;
     }
@@ -52,9 +67,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
         setStatus("no_profile");
         return;
       }
+      const role = data.role as Role;
       setProfile({
         name: data.full_name as string,
-        role: data.role as Role,
+        role,
+        baseRole: role,
         schoolId: (data.school_id as string | null) ?? null,
         demo: false,
       });
@@ -71,26 +88,90 @@ export function AuthGate({ children }: { children: ReactNode }) {
     };
   }, [db]);
 
-  if (status === "loading") return <p className="muted">Loading…</p>;
+  const enterDemoPortal = useCallback((role: Role, schoolId?: string | null) => {
+    setProfile({
+      name: DEMO_NAMES[role],
+      role,
+      baseRole: role,
+      schoolId: role === "school_admin" ? (schoolId ?? "S1") : schoolId ?? null,
+      demo: true,
+    });
+    setStatus("ready");
+  }, []);
 
-  if (status === "signed_out" && db) return <LoginView db={db} />;
+  const setDemoPortal = useCallback((role: Role, schoolId?: string | null) => {
+    setProfile((prev) => {
+      if (!prev) return prev;
+      // Only demo sessions and authenticated Ministry accounts can switch portal views.
+      if (!prev.demo && prev.baseRole !== "ministry") return prev;
+
+      const nextSchoolId =
+        role === "school_admin"
+          ? schoolId !== undefined
+            ? schoolId
+            : prev.schoolId ?? "S1"
+          : role === "teacher"
+            ? schoolId !== undefined
+              ? schoolId
+              : null
+            : null;
+
+      return {
+        ...prev,
+        name: prev.demo ? DEMO_NAMES[role] : prev.name,
+        role,
+        schoolId: nextSchoolId,
+      };
+    });
+  }, []);
+
+  const signOut = useCallback(() => {
+    if (profile?.demo && db) {
+      setProfile(null);
+      setStatus("signed_out");
+      return;
+    }
+    db?.auth.signOut();
+  }, [db, profile?.demo]);
+
+  if (status === "loading") {
+    return (
+      <div className="login">
+        <p className="muted">Loading KIPA workspace…</p>
+      </div>
+    );
+  }
+
+  if (status === "signed_out" && db) {
+    return <LoginView db={db} onEnterDemo={enterDemoPortal} />;
+  }
 
   if (status === "no_profile") {
     return (
       <div className="login">
-        <div className="card login-card">
+        <div className="login-card">
+          <div className="kicker">Access notice</div>
           <h2>No role assigned</h2>
           <p className="muted">
             Your account exists, but it has no KIPA role yet. Ask your administrator to add your profile.
           </p>
-          <button className="secondary" onClick={() => db?.auth.signOut()}>Sign out</button>
+          <button className="secondary" onClick={() => db?.auth.signOut()}>
+            Sign out
+          </button>
         </div>
       </div>
     );
   }
 
   if (!profile) return null;
-  const value: AuthValue = { profile, signOut: () => { db?.auth.signOut(); } };
+  const canSwitchPortal = profile.demo || profile.baseRole === "ministry";
+  const value: AuthValue = {
+    profile,
+    canSwitchPortal,
+    hasDatabase: Boolean(db),
+    signOut,
+    setDemoPortal,
+  };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
