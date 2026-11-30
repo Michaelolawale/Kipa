@@ -9,13 +9,14 @@ export const COLLECTIONS = {
   events: { table: "textbook_events", key: "id", appendOnly: true },
   metrics: { table: "student_metrics", key: "studentId", appendOnly: false },
   interventions: { table: "interventions", key: "id", appendOnly: false },
+  decisions: { table: "ministry_decisions", key: "id", appendOnly: true },
 } as const;
 
 export type CollectionName = keyof typeof COLLECTIONS;
 
 // Parents before children, so foreign keys are satisfied when inserting.
 export const WRITE_ORDER: CollectionName[] = [
-  "schools", "students", "books", "requests", "events", "metrics", "interventions",
+  "schools", "students", "books", "requests", "events", "metrics", "interventions", "decisions",
 ];
 
 export const toSnake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);

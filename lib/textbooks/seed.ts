@@ -24,7 +24,7 @@ export const seedState: ExchangeState = {
     { id: "E7", type: "register", bookId: "B7", fromSchoolId: null, toSchoolId: "S2", grade: "D", requestId: null, at: "2026-11-01T09:06:00Z" },
   ],
   requests: [
-    { id: "R1", schoolId: "S2", title: "Mathematics Grade 5", quantity: 2, fulfilled: 0 },
+    { id: "R1", schoolId: "S2", title: "Mathematics Grade 5", quantity: 3, fulfilled: 0 },
     { id: "R2", schoolId: "S1", title: "English Grade 6", quantity: 1, fulfilled: 0 },
   ],
 };

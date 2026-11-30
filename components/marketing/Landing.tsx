@@ -54,29 +54,29 @@ function LoopArt() {
     <svg viewBox="0 0 400 400" role="img" aria-label="Identify, support, circulate and measure, in a closed loop">
       <defs>
         <radialGradient id="core" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#445941" />
-          <stop offset="100%" stopColor="#1A2818" />
+          <stop offset="0%" stopColor="#5a3cc4" />
+          <stop offset="100%" stopColor="#3b1e90" />
         </radialGradient>
       </defs>
-      <circle cx="200" cy="200" r="148" fill="none" stroke="#CADFC6" strokeWidth="1" />
-      <g className="flow" fill="none" stroke="#5B7457" strokeWidth="2.5">
+      <circle cx="200" cy="200" r="148" fill="none" stroke="#d6dee6" strokeWidth="1.5" />
+      <g className="flow" fill="none" stroke="#116eee" strokeWidth="2.5">
         <path d="M200 52 A148 148 0 0 1 348 200" />
         <path d="M348 200 A148 148 0 0 1 200 348" />
         <path d="M200 348 A148 148 0 0 1 52 200" />
         <path d="M52 200 A148 148 0 0 1 200 52" />
       </g>
       <circle cx="200" cy="200" r="74" fill="url(#core)" />
-      <text x="200" y="196" textAnchor="middle" fill="#DEF2DB" fontSize="22" fontWeight="800" letterSpacing="3">KIPA</text>
-      <text x="200" y="218" textAnchor="middle" fill="#AEC5AB" fontSize="11" letterSpacing="1.5">CLOSED LOOP</text>
+      <text x="200" y="196" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="800" letterSpacing="3">KIPA</text>
+      <text x="200" y="218" textAnchor="middle" fill="#cfe0ff" fontSize="11" letterSpacing="1.5">CLOSED LOOP</text>
       {nodes.map((n) => (
         <g key={n.label}>
-          <circle cx={n.x} cy={n.y} r="42" fill="#FFFFFF" stroke="#90AA8D" strokeWidth="1.5" />
+          <circle cx={n.x} cy={n.y} r="42" fill="#FFFFFF" stroke="#116eee" strokeWidth="1.5" />
           <foreignObject x={n.x - 12} y={n.y - 24} width="24" height="24">
-            <div style={{ color: "#445941", display: "flex" }}>
+            <div style={{ color: "#116eee", display: "flex" }}>
               <Icon name={n.icon} size={24} />
             </div>
           </foreignObject>
-          <text x={n.x} y={n.y + 22} textAnchor="middle" fill="#2E402C" fontSize="12" fontWeight="700">
+          <text x={n.x} y={n.y + 22} textAnchor="middle" fill="#252b2f" fontSize="12" fontWeight="700">
             {n.label}
           </text>
         </g>

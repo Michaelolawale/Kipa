@@ -70,6 +70,14 @@ def build_indicators(data_dir: Path) -> dict[str, pd.DataFrame]:
     for col in ["tertiary_gap", "secondary_gap", "primary_gap"]:
         out[col] = latest_per_country(gap, col, col)
 
+    # Transition proxy (fills the dropout gap): primary minus secondary net enrolment,
+    # averaged over sexes, in the same country-year. Both levels must be present.
+    # This is a proxy, not a cohort transition rate.
+    gap["prim_total"] = gap[[PRI_M, PRI_F]].mean(axis=1, skipna=False)
+    gap["sec_total"] = gap[[SEC_M, SEC_F]].mean(axis=1, skipna=False)
+    gap["transition_loss"] = gap["prim_total"] - gap["sec_total"]
+    out["transition_loss"] = latest_per_country(gap, "transition_loss", "transition_loss")
+
     return out
 
 
