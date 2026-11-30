@@ -17,6 +17,7 @@
         "@types/qrcode": "^1.5.5",
         "@types/react": "^18.3.3",
         "@types/react-dom": "^18.3.0",
+        "impeccable": "^4.12.1",
         "tsx": "^4.19.0",
         "typescript": "^5.5.4",
       },
@@ -74,6 +75,16 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.28.2", "", { "os": "win32", "cpu": "ia32" }, "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
+
+    "@impeccable/cli-darwin-arm64": ["@impeccable/cli-darwin-arm64@0.1.33", "", { "os": "darwin", "cpu": "arm64", "bin": { "impeccable-darwin-arm64": "bin/impeccable" } }, "sha512-CBYAY8nq4XU1bYHXawKU1hWR11kFIJ96qi+eTjn1ITXlMoAQeE6eTxyaJTiyAIYglUG7MqMYpq/6e9VkEg6cHg=="],
+
+    "@impeccable/cli-darwin-x64": ["@impeccable/cli-darwin-x64@0.1.33", "", { "os": "darwin", "cpu": "x64", "bin": { "impeccable-darwin-x64": "bin/impeccable" } }, "sha512-kMdH5JzaZ0dTEcLX5a/kJEGLYRAAgA5WuIVoaNzp6db7291Uq6idMbqyYPNa2wcrt8/APKi+RCajQ114NZ5boQ=="],
+
+    "@impeccable/cli-linux-arm64": ["@impeccable/cli-linux-arm64@0.1.33", "", { "os": "linux", "cpu": "arm64", "bin": { "impeccable-linux-arm64": "bin/impeccable" } }, "sha512-IbeURHjw147+h6sk4obaPFevPiLu5Gsao0ArUaRTMucVO96rYr3RHOXbZxVPCKGjC72bDMHZK/t3Ds4XVTiKrw=="],
+
+    "@impeccable/cli-linux-x64": ["@impeccable/cli-linux-x64@0.1.33", "", { "os": "linux", "cpu": "x64", "bin": { "impeccable-linux-x64": "bin/impeccable" } }, "sha512-naVTxD6aLMffkxyn+M/BU+Z83shOWMYyN+VOVYG8pNtVUDOWXB9l4nNI1lrmbAMaygPlzs6Od/9C4jO3swodmQ=="],
+
+    "@impeccable/cli-windows-x64": ["@impeccable/cli-windows-x64@0.1.33", "", { "os": "win32", "cpu": "x64", "bin": { "impeccable-windows-x64": "bin/impeccable.exe" } }, "sha512-ZjeFT28HfV+SdiYLe9N516fFEeGuGa4zHZ0bzQig6vwpR2SUavkxLpqKqDVgNUwLQie00aloduJfq9ikyxOxeA=="],
 
     "@next/env": ["@next/env@14.2.15", "", {}, "sha512-S1qaj25Wru2dUpcIZMjxeMVSwkt8BK4dmWHHiBuRstcIyOsMapqT4A4jSB6onvqeygkSSmOkyny9VVx8JIGamQ=="],
 
@@ -216,6 +227,8 @@
     "iceberg-js": ["iceberg-js@0.8.1", "", {}, "sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA=="],
 
     "immer": ["immer@11.2.14", "", {}, "sha512-Xujh/D+NWN1mM/eJb30ASOOTrI74DA6BV+SdkvfeIvHt8Pk70h0lP5l4LRIvBcEujxbw7LbVTFvcxgGg6pgvKA=="],
+
+    "impeccable": ["impeccable@4.12.1", "", { "optionalDependencies": { "@impeccable/cli-darwin-arm64": "0.1.33", "@impeccable/cli-darwin-x64": "0.1.33", "@impeccable/cli-linux-arm64": "0.1.33", "@impeccable/cli-linux-x64": "0.1.33", "@impeccable/cli-windows-x64": "0.1.33" }, "bin": { "impeccable": "cli/bin/cli.js" } }, "sha512-Rd0fy4locaKqQwfTvBHWSCyu+uQu4QJS48Ukhhx7VIYO3KZqbQCHBqvnbm05Fdk7YkyOS+5ZWQyfWlCQe85/Xw=="],
 
     "internmap": ["internmap@2.0.3", "", {}, "sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg=="],
 

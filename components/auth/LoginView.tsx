@@ -29,7 +29,14 @@ export function LoginView({ db, onEnterDemo }: LoginViewProps) {
   return (
     <div className="login">
       <div className="login-card">
-        <div className="kicker">KIPA Platform</div>
+        <img
+          src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+          alt="KIPA — Keep Students Learning. Build a Sustainable Future."
+          width={108}
+          height={72}
+          referrerPolicy="no-referrer"
+          style={{ height: 72, width: "auto", display: "block", objectFit: "contain", marginBottom: 14 }}
+        />
         <h2>Sign in to your portal</h2>
         <p className="muted" style={{ marginBottom: 20 }}>
           Sign in with your Ministry, School Administrator, or Teacher account provisioned in Supabase.

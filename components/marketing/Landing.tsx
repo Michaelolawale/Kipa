@@ -76,8 +76,15 @@ export default function Landing() {
       {/* Three-Zone Top Bar Contract */}
       <header className="site-header">
         <div className="site-header-inner">
-          <Link href="/" className="wordmark">
-            KIPA
+          <Link href="/" className="wordmark" aria-label="KIPA home">
+            <img
+              src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+              alt="KIPA — Keep Students Learning. Build a Sustainable Future."
+              width={78}
+              height={52}
+              referrerPolicy="no-referrer"
+              className="brand-logo-header"
+            />
           </Link>
           <nav className="site-nav" aria-label="Landing sections">
             <a href="#platform">Platform</a>
@@ -383,7 +390,17 @@ export default function Landing() {
 
       <footer className="site-footer">
         <div className="wrap site-footer-inner">
-          <div>KIPA · Knowledge, Inclusion and Preservation Architecture</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <img
+              src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+              alt="KIPA"
+              width={54}
+              height={36}
+              referrerPolicy="no-referrer"
+              style={{ height: 36, width: "auto", display: "block", objectFit: "contain" }}
+            />
+            <span>KIPA · Knowledge, Inclusion and Preservation Architecture</span>
+          </div>
           <div>Aligned with SDG 4 (Quality Education) &amp; SDG 12 (Responsible Consumption and Production)</div>
         </div>
       </footer>

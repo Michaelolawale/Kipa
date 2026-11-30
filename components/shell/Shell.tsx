@@ -41,9 +41,15 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <Link href="/" className="brand">
-          <span className="brand-mark-sm">K</span>
-          <span>KIPA</span>
+        <Link href="/" className="brand" aria-label="KIPA home">
+          <img
+            src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+            alt="KIPA — Keep Students Learning. Build a Sustainable Future."
+            width={90}
+            height={60}
+            referrerPolicy="no-referrer"
+            className="brand-logo-sidebar"
+          />
         </Link>
 
         <div>
