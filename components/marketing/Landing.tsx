@@ -78,10 +78,10 @@ export default function Landing() {
         <div className="site-header-inner">
           <Link href="/" className="wordmark" aria-label="KIPA home">
             <img
-              src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+              src="/images/kipa-logo.png"
               alt="KIPA — Keep Students Learning. Build a Sustainable Future."
-              width={78}
-              height={52}
+              width={106}
+              height={42}
               referrerPolicy="no-referrer"
               className="brand-logo-header"
             />
@@ -392,14 +392,14 @@ export default function Landing() {
         <div className="wrap site-footer-inner">
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <img
-              src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+              src="/images/kipa-logo.png"
               alt="KIPA"
-              width={54}
+              width={91}
               height={36}
               referrerPolicy="no-referrer"
               style={{ height: 36, width: "auto", display: "block", objectFit: "contain" }}
             />
-            <span>KIPA · Knowledge, Inclusion and Preservation Architecture</span>
+            <span>Knowledge, Inclusion and Preservation Architecture</span>
           </div>
           <div>Aligned with SDG 4 (Quality Education) &amp; SDG 12 (Responsible Consumption and Production)</div>
         </div>

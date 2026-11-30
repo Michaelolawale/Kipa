@@ -186,7 +186,7 @@ textarea:focus-visible {
 }
 
 .brand-logo-sidebar {
-  height: 58px;
+  height: 48px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -1151,15 +1151,14 @@ button.sm {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 
 .site-header-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 10px 28px;
+  padding: 12px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1180,7 +1179,7 @@ button.sm {
 }
 
 .brand-logo-header {
-  height: 52px;
+  height: 42px;
   width: auto;
   display: block;
   object-fit: contain;

@@ -30,12 +30,12 @@ export function LoginView({ db, onEnterDemo }: LoginViewProps) {
     <div className="login">
       <div className="login-card">
         <img
-          src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+          src="/images/kipa-logo-full.png"
           alt="KIPA — Keep Students Learning. Build a Sustainable Future."
-          width={108}
-          height={72}
+          width={210}
+          height={106}
           referrerPolicy="no-referrer"
-          style={{ height: 72, width: "auto", display: "block", objectFit: "contain", marginBottom: 14 }}
+          style={{ width: 210, height: "auto", display: "block", objectFit: "contain", marginBottom: 18 }}
         />
         <h2>Sign in to your portal</h2>
         <p className="muted" style={{ marginBottom: 20 }}>

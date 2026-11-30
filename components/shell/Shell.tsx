@@ -43,10 +43,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <aside className="sidebar">
         <Link href="/" className="brand" aria-label="KIPA home">
           <img
-            src="/assets/aistudio/Kipa_Education_Growth_Logo_701cc687.png"
+            src="/images/kipa-logo.png"
             alt="KIPA — Keep Students Learning. Build a Sustainable Future."
-            width={90}
-            height={60}
+            width={126}
+            height={50}
             referrerPolicy="no-referrer"
             className="brand-logo-sidebar"
           />
