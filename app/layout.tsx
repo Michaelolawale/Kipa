@@ -1,24 +1,15 @@
 import type { ReactNode } from "react";
 import "./globals.css";
-import { AuthGate } from "@/components/auth/AuthGate";
-import { AppStoreProvider } from "@/components/store/AppStore";
-import { Shell } from "@/components/shell/Shell";
 
 export const metadata = {
-  title: "KIPA",
-  description: "Education retention and circular resource management",
+  title: "KIPA · Education retention and circular resources",
+  description: "KIPA helps education systems find where support is needed, keep students in school, and reuse learning materials.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        <AuthGate>
-          <AppStoreProvider>
-            <Shell>{children}</Shell>
-          </AppStoreProvider>
-        </AuthGate>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

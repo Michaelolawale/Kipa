@@ -29,6 +29,6 @@ test("teachers cannot register students", () => {
 
 test("paths map to pages, and unknown paths fall back to overview", () => {
   assert.equal(pageForPath("/textbooks"), "textbooks");
-  assert.equal(pageForPath("/"), "overview");
+  assert.equal(pageForPath("/dashboard"), "overview");
   assert.equal(pageForPath("/nowhere"), "overview");
 });

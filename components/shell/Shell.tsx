@@ -4,7 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useAuth } from "@/components/auth/AuthGate";
-import { canView, NAV, pageForPath, ROLE_LABEL } from "@/lib/auth/roles";
+import { Icon, type IconName } from "@/components/ui/Icon";
+import { canView, NAV, pageForPath, ROLE_LABEL, type PageKey } from "@/lib/auth/roles";
+
+const NAV_ICON: Record<PageKey, IconName> = {
+  overview: "layers",
+  priority: "chart",
+  schools: "school",
+  retention: "heart",
+  textbooks: "book",
+  impact: "gauge",
+  learning: "leaf",
+};
 
 export function Shell({ children }: { children: ReactNode }) {
   const { profile, signOut } = useAuth();
@@ -15,15 +26,23 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <div className="brand">KIPA</div>
+        <Link href="/" className="brand">
+          <span className="brand-mark-sm">K</span>KIPA
+        </Link>
         <nav>
           {NAV.filter((item) => canView(profile.role, item.key)).map((item) => (
-            <Link key={item.href} href={item.href} className={item.key === page ? "active" : undefined}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={item.key === page ? "active" : undefined}
+            >
+              <span className="nav-ic"><Icon name={NAV_ICON[item.key]} size={18} /></span>
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="userbar">
+          <div className="avatar">{profile.name.charAt(0).toUpperCase()}</div>
           <div className="who">{profile.name}</div>
           <div className="small">
             {ROLE_LABEL[profile.role]}

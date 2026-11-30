@@ -5,7 +5,7 @@ export type Role = "ministry" | "school_admin" | "teacher";
 export type PageKey = "overview" | "priority" | "schools" | "retention" | "textbooks" | "impact" | "learning";
 
 export const NAV: { key: PageKey; href: string; label: string }[] = [
-  { key: "overview", href: "/", label: "Overview" },
+  { key: "overview", href: "/dashboard", label: "Overview" },
   { key: "priority", href: "/priority", label: "Priority Intelligence" },
   { key: "schools", href: "/schools", label: "Schools" },
   { key: "retention", href: "/retention", label: "Retention" },
